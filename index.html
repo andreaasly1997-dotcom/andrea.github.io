@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXCEL - Registro Personal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #f8f9fa;
+            --accent-color: #ff6b35;
+            --text-color: #333;
+            --border-radius: 8px;
+            --whatsapp-green: #25D366;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f5f7fa;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #004d99);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+        .nexcel-logo {
+            height: 40px;
+            width: auto;
+        }
+        h1 {
+            font-size: 24px;
+            margin-top: 10px;
+        }
+        .subtitle {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        .form-section {
+            padding: 30px;
+        }
+        .section-title {
+            color: var(--primary-color);
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--text-color);
+        }
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .photo-upload {
+            background: var(--secondary-color);
+            border: 2px dashed #ccc;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .photo-upload:hover {
+            border-color: var(--primary-color);
+            background: rgba(0, 102, 204, 0.05);
+        }
+        .upload-icon {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), #004d99);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 10px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.3);
+        }
+        .btn-whatsapp {
+            background-color: var(--whatsapp-green);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-whatsapp:hover {
+            background-color: #1EBEA5;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+        .required::after {
+            content: " *";
+            color: var(--accent-color);
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            background: var(--secondary-color);
+        }
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            header {
+                padding: 20px;
+            }
+            
+            .form-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://placehold.co/200x80/0066cc/FFFFFF?text=NEXCEL" alt="Logo de NEXCEL" class="nexcel-logo">
+            </div>
+            <h1>Registro de Datos Personales</h1>
+            <p class="subtitle">Complete sus datos para continuar con el proceso</p>
+        </header>
+        <div class="form-section">
+            <h2 class="section-title">Información Personal</h2>
+            <form method="POST" enctype="multipart/form-data" id="registroForm">
+                <div class="form-group">
+                    <label for="cedula" class="required">Número de Cédula</label>
+                    <input type="text" id="cedula" name="cedula" placeholder="V-12345678" required>
+                </div>
+                <div class="form-group">
+                    <label for="nombre" class="required">Nombres</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Juan" required>
+                </div>
+                <div class="form-group">
+                    <label for="apellido" class="required">Apellidos</label>
+                    <input type="text" id="apellido" name="apellido" placeholder="Pérez Rodríguez" required>
+                </div>
+                <div class="form-group">
+                    <label for="direccion" class="required">Dirección Completa</label>
+                    <textarea id="direccion" name="direccion" placeholder="Av. Principal, Edificio A, Piso 3, Oficina 301" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="telefono" class="required">Teléfono Personal</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="0412-3456789" pattern="[0-9]{10}" required>
+                </div>
+                
+                <!-- Referencia 1 -->
+                <div class="form-group">
+                    <label class="required">Referencia 1</label>
+                    <div class="reference-fields">
+                        <input type="text" id="ref1_nombre" name="ref1_nombre" placeholder="Nombre de la referencia" required>
+                        <input type="text" id="ref1_apellido" name="ref1_apellido" placeholder="Apellido de la referencia" required>
+                        <input type="tel" id="ref1_telefono" name="ref1_telefono" placeholder="Teléfono de la referencia" pattern="[0-9]{10}" required>
+                    </div>
+                </div>
+                
+                <!-- Referencia 2 -->
+                <div class="form-group">
+                    <label class="required">Referencia 2</label>
+                    <div class="reference-fields">
+                        <input type="text" id="ref2_nombre" name="ref2_nombre" placeholder="Nombre de la referencia" required>
+                        <input type="text" id="ref2_apellido" name="ref2_apellido" placeholder="Apellido de la referencia" required>
+                        <input type="tel" id="ref2_telefono" name="ref2_telefono" placeholder="Teléfono de la referencia" pattern="[0-9]{10}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="required">Foto Frontal con Cédula</label>
+                    <div class="photo-upload" onclick="document.getElementById('foto').click()">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <p>Haga clic aquí o arrastre su foto<br><small>Solo se permiten imágenes JPG/PNG</small></p>
+                        <input type="file" id="foto" name="foto" accept="image/jpeg,image/png" style="display: none;" required>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-save"></i>
+                        Guardar Información
+                    </button>
+                    <button type="button" class="btn-whatsapp" onclick="shareToWhatsApp()">
+                        <i class="fab fa-whatsapp"></i>
+                        Compartir en WhatsApp
+                    </button>
+                </div>
+            </form>
+        </div>
+        <footer>
+            <p>&copy; 2023 NEXCEL. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('registroForm').addEventListener('submit', function(e) {
+            // Aquí puedes agregar lógica de validación adicional antes de enviar
+            console.log('Formulario enviado');
+        });
+
+        function shareToWhatsApp() {
+            // Obtener todos los valores del formulario
+            const formData = new FormData(document.getElementById('registroForm'));
+            let message = "Datos de Registro:\n\n";
+            
+            // Recorrer todos los campos y construir el mensaje
+            for (let pair of formData.entries()) {
+                if (pair[0] !== 'foto') { // Excluir el archivo de foto
+                    message += `${pair[0]}: ${pair[1]}\n`;
+                }
+            }
+            
+            // Codificar el mensaje para URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Abrir WhatsApp con el mensaje prellenado
+            window.open(`https://wa.me/?text=${encodedMessage}`, '_blank');
+        }
+
+        document.getElementById('foto').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    console.log('Archivo cargado:', file.name);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
